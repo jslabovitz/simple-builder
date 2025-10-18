@@ -26,14 +26,6 @@ module Simple
         end.to_h
       end
 
-      def find_p_child_elements(doc)
-        if (p = doc.at_xpath('p'))
-          p.children
-        else
-          doc
-        end
-      end
-
       def replace_element(doc, xpath, &block)
         doc.xpath(xpath).each do |elem|
           elem.replace(yield(elem))
@@ -41,11 +33,14 @@ module Simple
       end
 
       def string_to_html(str)
-        find_p_child_elements(
-          parse_html_fragment(
-            RubyPants.new(str).to_html
-          )
-        ).to_html
+        escaped = str.gsub(/[&<>]/,
+          '&' => '&amp;',
+          '<' => '&lt;',
+          '>' => '&gt;')
+        quoted = RubyPants.new(escaped).to_html
+        html = parse_html_fragment(quoted)
+        para = (para = html.at_xpath('p')) ? para.children : html
+        para.to_html
       end
 
     end
