@@ -16,8 +16,8 @@ Gem::Specification.new do |gem|
   gem.add_dependency 'nokogiri', '~> 1.18'
   gem.add_dependency 'rubypants', '~> 0.7'
 
-  gem.add_development_dependency 'bundler', '~> 2.7'
-  gem.add_development_dependency 'minitest', '~> 5.25'
+  gem.add_development_dependency 'minitest', '~> 5.26'
   gem.add_development_dependency 'minitest-power_assert', '~> 0.3'
   gem.add_development_dependency 'rake', '~> 13.3'
+  gem.add_development_dependency 'simple-rake-tasks', '~> 0.1'
 end
